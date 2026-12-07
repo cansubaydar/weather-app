@@ -1,0 +1,291 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@200;400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 100%;
+  min-height: 100vh;
+  font-family: 'Libre Franklin', sans-serif;
+  display: grid;
+  grid: max-content auto / minmax(5vw, 0.5fr) minmax(200px, 600px) minmax(5vw, 0.5fr);
+  background: center / cover no-repeat url('./img/ffflux.svg') rgba(0, 145, 241, 0.3);
+}
+
+body > * {
+  grid-column: 2 / -2;
+}
+
+a {
+  text-decoration: none;
+}
+
+li {
+  list-style: none;
+}
+
+header {
+  width: 100%;
+  padding: 2rem clamp(1rem, 4vw, 2rem);
+}
+
+form {
+  width: 100%;
+}
+
+.change-location { 
+  display: flex;
+  width: 100%;
+  background-color: rgb(255, 255, 255);
+  border-radius: 2rem;
+  padding: 0.1rem;
+}
+
+.change-location input {
+  width: 100%;
+  flex: 1;
+  outline: none;
+  border: none;
+  padding: clamp(0.5rem, 2vw - 0.25rem, 0.875rem) clamp(1rem, 2vw + 0.5rem, 1.5rem);
+  font-size: clamp(0.75rem, 2vw + 0.25rem, 1rem); 
+  font-family: 'Libre Franklin', sans-serif;
+  text-overflow: ellipsis;
+  border-radius: 2rem;
+}
+
+.change-location input:focus {
+  outline: none;
+}
+
+.change-location .error-text { 
+  color: rgb(255, 190, 153);
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+  display: block;
+}
+
+.change-location .hidden {
+  display: none;
+}
+
+.change-location .search-icon {
+  padding: clamp(0.5rem, 2vw - 0.25rem, 0.875rem) clamp(0.625rem, 2vw, 1rem);
+  border-radius: 2rem;
+  background-color: rgb(255, 190, 153);
+}
+
+.search-icon .fa-solid {
+  font-size: clamp(0.875rem, 2vw + 0.25rem, 1.25rem);
+  color: rgb(0, 0, 0);
+}
+ 
+main, 
+.loading,
+.container, 
+.city-forecast {
+  display: none;
+}
+
+main {
+  width: 100%;
+  max-height: 100%;
+  height: fit-content;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 145, 241, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 145, 241, 0.2);
+  box-shadow: 0 0 80px rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  margin-bottom: 6rem;
+  padding: 2rem 0;
+}
+
+.loading {
+  font-weight: 200;
+  font-size: clamp(1rem, 2vw + 0.5rem, 1.5rem);
+  animation: fade 2s ease-in-out infinite;
+}
+
+@keyframes fade {
+  0%, 100% { opacity: 0.6 }
+  50% { opacity: 1; }
+}
+
+.container { 
+  width: 100%;
+  flex-direction: column;
+}
+
+.city-location {
+  width: 100%;
+  padding: 1rem;
+  text-align: center;
+}
+
+.city-location h1 {
+  font-size: clamp(1.75rem, 3vw + 0.75rem, 2.25rem);
+}
+
+.city-location .date {
+  font-weight: 200;
+  font-size: clamp(0.75rem, 2vw, 1rem);
+}
+
+.city-weather {
+  width: 100%;
+  display: flex; 
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 4vw, 2rem);
+  padding: clamp(0.063rem, 3vw - 0.5rem, 1rem) 1rem;
+}
+
+.city-weather .city-weather-temp {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.city-weather-temp img {
+  width: clamp(7rem, 5rem + 6.4vw, 9rem);
+}
+
+.city-weather-temp .temperature-div {
+  padding: 1rem clamp(0.75rem, 4vw - 0.25rem, 2rem);
+  text-align: center;
+}
+
+.city-weather-temp .temperature-div .temperature {
+  font: 600 clamp(2.25rem, 4vw + 1rem, 3rem) 'Libre Franklin', sans-serif;
+  padding: 0.5rem 0;
+}
+
+.city-weather-temp .temperature-div p:nth-of-type(2) {
+  font: 600 clamp(1rem, 2vw + 0.5rem, 1.5rem) 'Libre Franklin', sans-serif;
+  padding-bottom: 0.5rem;
+}
+
+.city-weather-temp .temperature-div .weather-temp-high-low {
+  font: 200 clamp(0.875rem, 2vw, 1.125rem) 'Libre Franklin', sans-serif;
+  word-spacing: 0.5rem;
+}
+
+.weather-info {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 0.9rem 0.7rem;
+  border-radius: 1rem;
+  gap: 0.6rem;
+}
+
+.weather-info ul {
+  text-align: center;
+}
+
+.weather-info ul li:first-child {
+  font-size: clamp(0.75rem, 2vw + 0.25rem, 1.125rem);
+  padding-bottom: 0.2rem;
+}
+
+.weather-info ul li:last-child {
+  font-weight: 600 clamp(0.875rem, 2vw + 0.25rem, 1.25rem) 'Libre Franklin', sans-serif;
+}
+
+.city-forecast {
+  width: 100%;
+  padding: 0 1rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+div[role="tablist"] {
+  text-align: center;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+  padding-top: 2rem;
+}
+
+button[role="tab"] {
+  border: none;
+  cursor: pointer;
+  background-color: transparent;
+  color: rgb(0, 0, 0);
+  padding: 0.5rem;
+  margin: 0 0.5rem;
+  font: clamp(0.875rem, 2vw + 0.25rem, 1.25rem) 'Libre Franklin', sans-serif;
+}
+
+button[aria-selected="true"] {
+  border-bottom: 2px solid rgb(0, 0, 0);
+}
+
+.tabpanel {
+  width: 100%;
+  padding: 1rem 0;
+  overflow: auto;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+}
+
+.tabpanel ul {
+  display: flex;
+  gap: 1rem;
+  padding: 0.5rem;
+  text-align: center;
+}
+
+.tabpanel ul li {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tabpanel .hourly-list {
+  padding: 1.125rem 0;
+}
+
+.tabpanel ul li div:first-child {
+  font-size: clamp(0.875rem, 2vw, 1.125rem);
+}
+ 
+.tabpanel ul li .img{
+  width: clamp(3.5rem, 4vw + 2.25rem, 5rem);
+}
+
+.tabpanel ul li div:nth-child(3) {
+  font-size: clamp(0.875rem, 2vw, 1.125rem);
+  font-weight: 600;
+}
+
+footer {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-top: auto;
+  text-align: center;
+  padding: 1.2rem 0.5rem;
+  font-size: clamp(0.75rem, 2vw + 0.25rem, 1rem); 
+  opacity: 0.5;
+}
+
+footer a { 
+  color: rgb(0, 0, 0);
+  padding-left: 0.1rem;
+}
+
+footer a .fa-brands {
+  font-size: clamp(0.938rem, 3vw, 1.188rem);
+  color: rgb(0, 0, 0);
+  padding: 0 0.3rem;
+}

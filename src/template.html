@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://kit.fontawesome.com/db70e90eac.js" crossorigin="anonymous"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@200;400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/icons/clear-day.svg" type="image/svg">
+  <title>Weather App</title>
+</head>
+<body>
+  <header>
+    <form class="change-location">
+      <input type="text" name="city" id="city" placeholder="Enter a location for weather information" autocomplete="off"> 
+      <span id="search-error" class="error-text hidden"></span> 
+      <a class="search-icon" href="#"><i class="fa-solid fa-magnifying-glass fa-rotate-90"></i></a>
+    </form>
+  </header>
+  <main>
+    <div class="loading">Weather is loading...</div>
+    <div class="container"></div>
+    <div class="city-forecast tabs">
+      <div role="tablist" aria-label="Forecast">
+        <button role="tab" aria-selected="true" id="tab-1"></button>
+        <button role="tab" aria-selected="false" id="tab-2"></button>
+      </div>
+      <div class="forecast-daily tabpanel" role="tabpanel" aria-labelledby="tab-1">
+        <ul class="daily-list"></ul>
+      </div>
+      <div class="forecast-hourly tabpanel" role="tabpanel" aria-labelledby="tab-2" hidden>
+        <ul class="hourly-list"></ul>
+      </div>
+    </div>
+  </main>
+  <footer>
+    &#169; <span id="year"></span> <a href="https://github.com/cansubaydar" target="_blank">cansubaydar<i class="fa-brands fa-github"></i></a></p>  
+  </footer>  
+</body>
+</html>
